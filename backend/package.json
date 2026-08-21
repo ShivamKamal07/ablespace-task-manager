@@ -8,7 +8,7 @@
     "format": "prettier --write \"src/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
-    "start:prod": "node dist/main",
+    "start:prod": "node dist/src/main.js",
     "migrate:user-email-index": "ts-node scripts/migrate-user-email-index.ts",
     "lint": "eslint \"src/**/*.ts\" --fix"
   },
