@@ -3,14 +3,12 @@
 A task management system built for the AbleSpace technical assessment: Next.js (App Router) +
 Tailwind CSS on the frontend, NestJS + MongoDB on the backend.
 
-> **New to Next.js/NestJS?** Start with [`SETUP.md`](./SETUP.md) instead — it maps this stack
-> to plain MERN concepts you already know, lists exactly what to install, and has a
-> troubleshooting section for the errors you're most likely to hit on first run.
+
 
 ## Live links
 
-- **App:** _add your deployed frontend URL here_
-- **API:** _add your deployed backend URL here_
+- **App:** https://ablespace-task-manager-xi.vercel.app
+- **API:** https://ablespace-task-manager-qoai.onrender.com
 - **Part 2 write-up:** [`PART-2-PRODUCT-UNDERSTANDING.md`](./PART-2-PRODUCT-UNDERSTANDING.md)
 
 ## Tech stack
