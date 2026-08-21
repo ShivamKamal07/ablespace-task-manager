@@ -9,9 +9,24 @@ import { Badge } from '@/components/ui/Badge';
 import { PriorityBadge } from '@/components/ui/PriorityBadge';
 import { VisibleFields } from './FieldsMenu';
 
-export function TaskCard({ task, fields }: { task: Task; fields: VisibleFields }) {
+export function TaskCard({
+  task,
+  fields,
+  fallbackMember,
+}: {
+  task: Task;
+  fields: VisibleFields;
+  fallbackMember?: Task['reporter'];
+}) {
   const router = useRouter();
-  const visiblePeople = task.members.length > 0 ? task.members : task.reporter ? [task.reporter] : [];
+  const visiblePeople =
+    task.members.length > 0
+      ? task.members
+      : task.reporter
+        ? [task.reporter]
+        : fallbackMember
+          ? [fallbackMember]
+          : [];
 
   return (
     <button

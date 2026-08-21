@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Check, Moon, Sun, User as UserIcon, Palette } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 import { useTheme } from '@/lib/theme-context';
-import { api } from '@/lib/api';
+import { api, ApiError } from '@/lib/api';
 import { Avatar } from '@/components/ui/Avatar';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -55,6 +55,12 @@ export default function SettingsPage() {
       await refreshUser();
       setSaved(true);
       setTimeout(() => setSaved(false), 2000);
+    } catch (error) {
+      if (error instanceof ApiError && (error.status === 401 || error.status === 404)) {
+        await refreshUser();
+        return;
+      }
+      throw error;
     } finally {
       setSaving(false);
     }

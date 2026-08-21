@@ -10,8 +10,10 @@ import { TaskBoard } from '@/components/tasks/TaskBoard';
 import { TaskListView } from '@/components/tasks/TaskListView';
 import { AddTaskModal } from '@/components/tasks/AddTaskModal';
 import { TaskStatus } from '@/lib/types';
+import { useAuth } from '@/lib/auth-context';
 
 export default function TasksPage() {
+  const { user } = useAuth();
   const { tasks, loading, error, createTask, updateTask } = useTasks();
   const [view, setView] = useState<'board' | 'list'>('board');
   const [fields, setFields] = useState<VisibleFields>(DEFAULT_VISIBLE_FIELDS);
@@ -78,7 +80,12 @@ export default function TasksPage() {
 
         {!loading && !error && filteredTasks.length > 0 && view === 'board' && (
           <div className="h-full overflow-x-auto px-4 py-4 lg:px-5">
-            <TaskBoard tasks={filteredTasks} fields={fields} onAddTask={openAddModal} />
+            <TaskBoard
+              tasks={filteredTasks}
+              fields={fields}
+              fallbackMember={user ?? undefined}
+              onAddTask={openAddModal}
+            />
           </div>
         )}
 

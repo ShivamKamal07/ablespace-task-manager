@@ -8,10 +8,12 @@ import { VisibleFields } from './FieldsMenu';
 export function TaskBoard({
   tasks,
   fields,
+  fallbackMember,
   onAddTask,
 }: {
   tasks: Task[];
   fields: VisibleFields;
+  fallbackMember?: Task['reporter'];
   onAddTask: (status: TaskStatus) => void;
 }) {
   return (
@@ -45,7 +47,7 @@ export function TaskBoard({
             {/* Tasks Container */}
             <div className="flex flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2">
               {columnTasks.map((task) => (
-                <TaskCard key={task._id} task={task} fields={fields} />
+                <TaskCard key={task._id} task={task} fields={fields} fallbackMember={fallbackMember} />
               ))}
               {columnTasks.length === 0 && (
                 <div className="flex-1 flex items-center justify-center py-8">
